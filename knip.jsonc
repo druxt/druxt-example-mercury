@@ -1,0 +1,45 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/dev.mjs",
+        "nuxt.config.js",
+        "uno.config.mjs",
+        "plugins/*.js",
+        "layouts/*.vue",
+        "demo/{module,plugin}.js",
+        "test/**/*.test.mjs",
+      ],
+      "project": [
+        "scripts/**/*.mjs",
+        "test/**/*.test.mjs",
+        "components/**/*.vue",
+        "layouts/**/*.vue",
+        "plugins/**/*.js",
+        "utils/**/*.js",
+        "demo/**/*.{js,vue}",
+        "uno.config.mjs",
+      ],
+      // None of these is imported by the site's own files. The mock's command
+      // loads the preset's package by the preset's name. axios and webpack are
+      // named so that the version installed at the root, which Druxt and
+      // Nuxt 2 load, is the one chosen here. scripts/start.mjs runs nuxt as a
+      // command. uno.css is no package: UnoCSS's webpack plugin answers the
+      // import in plugins/unocss.js with the styles it wrote.
+      "ignoreDependencies": ["axios", "decoupled-drupal-mock-*", "nuxt", "uno.css", "webpack"],
+    },
+    // The smoke spec and Playwright, a package of their own for the same
+    // reason the tools are.
+    "test": {
+      "entry": ["playwright.config.mjs", "smoke.spec.mjs"],
+      "project": ["playwright.config.mjs", "smoke.spec.mjs"],
+    },
+    // Not an npm workspace, on purpose: the root's install must not bring the
+    // tools with it. Named here so their dependencies are checked all the same.
+    "tools": {
+      "entry": ["*.{mjs,cjs}"],
+      "project": ["*.{mjs,cjs}"],
+    },
+  },
+}
