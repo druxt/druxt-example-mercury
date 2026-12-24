@@ -35,9 +35,9 @@ export default {
     corners: ({ imageRadius }) => RADIUS[imageRadius],
     gap: ({ heroFlexGap }) => (heroFlexGap === 'extra-large' ? 'md:gap-24' : 'md:gap-16'),
     justify: ({ justifyContent }) => JUSTIFY[justifyContent] || JUSTIFY.center,
-    // On a phone the picture is below the content, or above it.
+    // On a phone the picture is above the content, or below it when reversed.
     narrow: ({ heroFlexDirectionMobile }) =>
-      heroFlexDirectionMobile === 'vertical-reverse' ? 'max-md:order-first' : '',
+      heroFlexDirectionMobile === 'vertical-reverse' ? '' : 'max-md:order-first',
     shape: ({ imageSize }) => RATIO[imageSize],
     space: ({ paddingBlockEnd, paddingBlockStart }) => ({
       paddingBlockStart: length(paddingBlockStart),

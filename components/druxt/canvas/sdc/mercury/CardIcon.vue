@@ -32,7 +32,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { ICON_SIZE, RADIUS, SURFACE, internal } from '~/utils/mercury'
+import { ICON_SIZE, RADIUS, SURFACE, internal, linkable } from '~/utils/mercury'
 
 const SIDE = { left: 'self-start', center: 'self-center', right: 'self-end' }
 // The icon alone, or on a filled square.
@@ -77,7 +77,7 @@ export default {
     size: ({ iconSize }) => ICON_SIZE[iconSize] || ICON_SIZE.small,
     surface: ({ backgroundColor }) => (backgroundColor ? SURFACE[backgroundColor] : ''),
     // The title's link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!url ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
+    tag: ({ url }) => (!linkable(url) ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

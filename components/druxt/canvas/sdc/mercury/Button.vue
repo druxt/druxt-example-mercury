@@ -13,7 +13,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal } from '~/utils/mercury'
+import { internal, linkable } from '~/utils/mercury'
 
 const VARIANTS = {
   primary: 'border-primary bg-primary text-primary-foreground hover:bg-blue-800',
@@ -46,7 +46,7 @@ export default {
     // A button with an address is a link. One with none is a button that does
     // nothing yet, as in Drupal.
     tag: ({ disabled, href }) =>
-      !href || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a',
+      !linkable(href) || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a',
     link: ({ disabled, href, tag }) =>
       tag === 'NuxtLink' ? { to: href } : tag === 'a' ? { href } : { type: 'button', disabled },
   },

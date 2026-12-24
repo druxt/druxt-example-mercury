@@ -13,7 +13,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal } from '~/utils/mercury'
+import { internal, linkable } from '~/utils/mercury'
 
 const STYLES = {
   primary: 'bg-primary text-primary-foreground',
@@ -32,7 +32,7 @@ export default {
   },
   computed: {
     look: ({ canvas }) => STYLES[(canvas.inputs || {}).style] || STYLES.primary,
-    tag: ({ url }) => (!url ? 'span' : internal(url) ? 'NuxtLink' : 'a'),
+    tag: ({ url }) => (!linkable(url) ? 'span' : internal(url) ? 'NuxtLink' : 'a'),
     link: ({ tag, url }) => (tag === 'NuxtLink' ? { to: url } : tag === 'a' ? { href: url } : {}),
   },
 }

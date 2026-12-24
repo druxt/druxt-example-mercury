@@ -24,7 +24,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal } from '~/utils/mercury'
+import { internal, linkable } from '~/utils/mercury'
 
 export default {
   mixins: [DruxtCanvasComponentMixin],
@@ -47,7 +47,7 @@ export default {
     link: ({ buttonUrl, tag }) =>
       tag === 'NuxtLink' ? { to: buttonUrl } : tag === 'a' ? { href: buttonUrl } : { type: 'button' },
     // With no address it is a button that does nothing yet, as in Drupal.
-    tag: ({ buttonUrl }) => (!buttonUrl ? 'button' : internal(buttonUrl) ? 'NuxtLink' : 'a'),
+    tag: ({ buttonUrl }) => (!linkable(buttonUrl) ? 'button' : internal(buttonUrl) ? 'NuxtLink' : 'a'),
   },
 }
 </script>
