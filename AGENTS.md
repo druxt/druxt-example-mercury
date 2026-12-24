@@ -32,7 +32,9 @@ browser.
 - **The smoke spec finds things as a reader does**: by heading, link name and
   visible text. No class selectors and no framework globals such as
   `window.$nuxt`, so the same spec can pass on a later Nuxt.
-- **The Canvas wrappers are GPL-2.0-or-later, and the rest is MIT.** The
+- **The Canvas wrappers and the screenshots are GPL-2.0-or-later, and the rest
+  is MIT.** `docs/poster.webp` and `docs/poster-wide.webp` show the template's
+  art. The
   wrappers in `components/druxt/canvas/sdc/mercury/` and the class tables in
   `utils/mercury.js` follow the Mercury theme's templates. Code taken from the
   theme goes there and nowhere else.

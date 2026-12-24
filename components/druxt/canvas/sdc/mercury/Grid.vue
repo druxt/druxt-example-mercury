@@ -18,7 +18,7 @@ const WIDTH = {
   '50%': 'lg:max-w-[50%]',
 }
 const COLUMNS = {
-  '1 column': 'grid-cols-1',
+  '1 column': 'md:grid-cols-1',
   '2 columns': 'md:grid-cols-2',
   '3 columns': 'md:grid-cols-3',
   '4 columns': 'sm:grid-cols-2 lg:grid-cols-4',
@@ -28,6 +28,8 @@ const COLUMNS = {
   '2 columns 25%-75%': 'md:grid-cols-[1fr_3fr]',
   '2 columns 67%-33%': 'md:grid-cols-[2fr_1fr]',
   '2 columns 33%-67%': 'md:grid-cols-[1fr_2fr]',
+  '3 columns 50%-25%-25%': 'md:grid-cols-[2fr_1fr_1fr]',
+  '3 columns 25%-25%-50%': 'md:grid-cols-[1fr_1fr_2fr]',
 }
 const MOBILE = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }
 

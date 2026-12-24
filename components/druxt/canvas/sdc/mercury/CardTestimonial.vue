@@ -8,7 +8,7 @@
       <MercuryMedia v-if="media.src" :media="media" class="h-12 w-12 rounded-full object-cover text-xs" />
       <span class="flex flex-col text-left">
         <cite class="font-semibold not-italic">{{ citeName }}</cite>
-        <span class="text-sm opacity-80">{{ citeText }}</span>
+        <span class="text-sm opacity-80"><MercuryLink :url="citeUrl" class="underline underline-offset-2">{{ citeText }}</MercuryLink></span>
       </span>
     </figcaption>
   </figure>
@@ -23,6 +23,7 @@ export default {
     align: { type: String, default: 'left' },
     citeName: { type: String, default: '' },
     citeText: { type: String, default: '' },
+    citeUrl: { type: String, default: '' },
     media: { type: Object, default: () => ({}) },
     text: { type: String, default: '' },
   },

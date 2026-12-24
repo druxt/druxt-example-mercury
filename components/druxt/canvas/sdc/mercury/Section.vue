@@ -28,13 +28,15 @@ const WIDTH = {
   '50%': 'lg:max-w-[50%]',
 }
 const COLUMNS = {
-  100: 'grid-cols-1',
+  100: 'md:grid-cols-1',
   '50-50': 'md:grid-cols-2',
   '33-33-33': 'md:grid-cols-3',
   '75-25': 'md:grid-cols-[3fr_1fr]',
   '25-75': 'md:grid-cols-[1fr_3fr]',
   '67-33': 'md:grid-cols-[2fr_1fr]',
   '33-67': 'md:grid-cols-[1fr_2fr]',
+  '50-25-25': 'md:grid-cols-[2fr_1fr_1fr]',
+  '25-25-50': 'md:grid-cols-[1fr_1fr_2fr]',
   '25-25-25-25': 'sm:grid-cols-2 lg:grid-cols-4',
 }
 const MOBILE = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }

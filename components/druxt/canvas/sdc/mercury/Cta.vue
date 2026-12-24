@@ -5,7 +5,7 @@
       <div class="absolute inset-0 -z-10 bg-black" :style="{ opacity: shade }" />
     </template>
     <div class="page-width">
-      <div class="flex flex-col gap-4 py-16" :class="textAlign === 'center' ? 'items-center text-center' : 'items-start'">
+      <div class="flex flex-col gap-4 py-16" :class="side">
         <component :is="`h${level}`" class="heading-responsive-4xl font-semibold tracking-tight">
           {{ headingText }}
         </component>
@@ -22,6 +22,12 @@
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
 import { SURFACE } from '~/utils/mercury'
 
+const SIDE = {
+  left: 'items-start',
+  center: 'items-center text-center',
+  right: 'items-end text-right',
+}
+
 export default {
   mixins: [DruxtCanvasComponentMixin],
   props: {
@@ -35,6 +41,7 @@ export default {
   },
   computed: {
     shade: ({ overlayOpacity }) => (parseFloat(overlayOpacity) || 0) / 100,
+    side: ({ textAlign }) => SIDE[textAlign] || SIDE.left,
     surface: ({ backgroundColor }) => (backgroundColor ? SURFACE[backgroundColor] : ''),
   },
 }

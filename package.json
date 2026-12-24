@@ -37,6 +37,9 @@
     "nuxt": "2.18.1",
     "webpack": "4.47.0"
   },
+  "overrides": {
+    "http-proxy-middleware": "2.0.12"
+  },
   "engines": {
     "node": ">=18"
   },

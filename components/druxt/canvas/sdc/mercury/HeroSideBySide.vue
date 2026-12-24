@@ -1,5 +1,5 @@
 <template>
-  <div class="grid items-center gap-8 md:grid-cols-2 md:gap-16" :style="space">
+  <div class="grid items-center gap-8 md:grid-cols-2" :class="gap" :style="space">
     <div class="flex flex-col gap-6" :class="justify">
       <slot name="hero_slot" />
     </div>
@@ -7,7 +7,7 @@
       v-if="media.src"
       :media="media"
       class="h-auto w-full object-cover"
-      :class="[shape, corners, imagePosition === 'left' ? 'md:order-first' : '']"
+      :class="[shape, corners, narrow, imagePosition === 'left' ? 'md:order-first' : '']"
     />
   </div>
 </template>
@@ -21,6 +21,8 @@ const JUSTIFY = { start: 'self-start', center: 'self-center', end: 'self-end' }
 export default {
   mixins: [DruxtCanvasComponentMixin],
   props: {
+    heroFlexDirectionMobile: { type: String, default: 'vertical' },
+    heroFlexGap: { type: String, default: 'large' },
     imagePosition: { type: String, default: 'right' },
     imageRadius: { type: String, default: '' },
     imageSize: { type: String, default: '' },
@@ -31,7 +33,11 @@ export default {
   },
   computed: {
     corners: ({ imageRadius }) => RADIUS[imageRadius],
+    gap: ({ heroFlexGap }) => (heroFlexGap === 'extra-large' ? 'md:gap-24' : 'md:gap-16'),
     justify: ({ justifyContent }) => JUSTIFY[justifyContent] || JUSTIFY.center,
+    // On a phone the picture is below the content, or above it.
+    narrow: ({ heroFlexDirectionMobile }) =>
+      heroFlexDirectionMobile === 'vertical-reverse' ? 'max-md:order-first' : '',
     shape: ({ imageSize }) => RATIO[imageSize],
     space: ({ paddingBlockEnd, paddingBlockStart }) => ({
       paddingBlockStart: length(paddingBlockStart),

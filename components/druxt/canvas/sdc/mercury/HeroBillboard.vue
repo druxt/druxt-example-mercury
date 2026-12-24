@@ -11,7 +11,7 @@
     />
     <div class="absolute inset-0 -z-10 bg-black" :style="{ opacity: shade }" />
     <div class="page-width">
-      <div class="flex max-w-3xl flex-col gap-6 py-16">
+      <div class="flex max-w-3xl flex-col gap-6 py-16" :class="flexPosition === 'hero-center' ? 'mx-auto items-center text-center' : ''">
         <slot name="hero_slot" />
       </div>
     </div>
@@ -26,11 +26,12 @@ const HEIGHT = {
   large: 'min-h-[70vh]',
   ribbon: 'min-h-[18rem]',
 }
-// Where the content sits: top, center or bottom, then left, center or right.
+// Where the content sits in the band.
 const POSITION = {
-  top: 'items-start',
-  center: 'items-center',
-  bottom: 'items-end',
+  'top-left': 'items-start',
+  'center-left': 'items-center',
+  'bottom-left': 'items-end',
+  'hero-center': 'items-center',
 }
 
 export default {
@@ -43,7 +44,7 @@ export default {
     overlayOpacity: { type: String, default: '0%' },
   },
   computed: {
-    place: ({ flexPosition }) => POSITION[String(flexPosition).split('-')[0]] || POSITION.center,
+    place: ({ flexPosition }) => POSITION[flexPosition] || POSITION['center-left'],
     shade: ({ overlayOpacity }) => (parseFloat(overlayOpacity) || 0) / 100,
     tall: ({ height }) => HEIGHT[height] || HEIGHT.large,
   },

@@ -17,9 +17,11 @@
   <component
     :is="`h${level}`"
     class="text-balance font-semibold tracking-tight"
-    :class="[size, color, align === 'center' ? 'text-center' : align === 'right' ? 'text-right' : '']"
+    :class="[size, color, side]"
   >
-    {{ headingText }}
+    <MercuryLink :url="url">
+      {{ headingText }}
+    </MercuryLink>
   </component>
 </template>
 
@@ -41,6 +43,9 @@ const SIZES = [
   'heading-responsive-lg',
 ]
 
+// The side is always said, since a billboard centres the text inside it.
+const ALIGN = { left: 'text-left', center: 'text-center', right: 'text-right' }
+
 export default {
   mixins: [DruxtCanvasComponentMixin],
   props: {
@@ -49,9 +54,11 @@ export default {
     level: { type: [Number, String], default: 2 },
     textColor: { type: String, default: 'default' },
     textSize: { type: String, default: 'heading-responsive-4xl' },
+    url: { type: String, default: '' },
   },
   computed: {
     color: ({ textColor }) => TEXT_COLOR[textColor],
+    side: ({ align }) => ALIGN[align] || ALIGN.left,
     size: ({ textSize }) => (SIZES.includes(textSize) ? textSize : 'heading-responsive-4xl'),
   },
 }

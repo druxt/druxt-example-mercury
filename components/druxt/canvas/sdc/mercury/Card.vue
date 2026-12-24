@@ -1,6 +1,6 @@
 <template>
   <article
-    class="flex overflow-hidden rounded-lg"
+    class="relative flex overflow-hidden rounded-lg"
     :class="[surface, orientation === 'horizontal' ? 'flex-col sm:flex-row' : 'flex-col', framed ? 'gap-4 p-4' : '']"
   >
     <MercuryMedia
@@ -10,7 +10,10 @@
       :class="[orientation === 'horizontal' ? 'w-full sm:w-2/5' : 'w-full', framed ? 'rounded-md' : '']"
     />
     <div class="flex flex-col gap-2" :class="[framed ? '' : 'p-6', isTextCentered ? 'items-center text-center' : '']">
-      <component :is="`h${level}`" class="text-xl font-semibold">{{ headingText }}</component>
+      <component :is="`h${level}`" class="text-xl font-semibold">
+        <!-- The link's ::after covers the card, so all of it can be clicked. -->
+        <MercuryLink :url="url" class="after:absolute after:inset-0 after:content-['']">{{ headingText }}</MercuryLink>
+      </component>
       <p v-if="text">{{ text }}</p>
     </div>
   </article>
@@ -30,6 +33,7 @@ export default {
     media: { type: Object, default: () => ({}) },
     orientation: { type: String, default: 'vertical' },
     text: { type: String, default: '' },
+    url: { type: String, default: '' },
   },
   computed: {
     // Canvas names this input `style`. Vue keeps that name for itself, so the

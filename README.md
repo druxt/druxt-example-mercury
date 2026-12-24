@@ -86,7 +86,7 @@ The site is read-only. The mock's control routes, for signing in and resetting w
 | `example.json`        | What this example is, for the list of Druxt examples: its renderer, its preset, the features it shows and the ones that need a real Drupal.                                       |
 | `nuxt.config.js`      | Druxt pointed at the mock or at `DRUXT_BASE_URL`, the Canvas module and UnoCSS.                                                                                                   |
 | `components/druxt/`   | The wrappers: one for each Canvas component, and one that gives a Druxt menu its list.                                                                                            |
-| `components/mercury/` | Two parts the wrappers share: an icon and a picture that shows its alternative text when the file is missing.                                                                     |
+| `components/mercury/` | Three parts the wrappers share: an icon, a link, and a picture that shows its alternative text when the file is missing.                                                          |
 | `layouts/`            | The header with the main menu, the footer and the "Page not found" page.                                                                                                          |
 | `uno.config.mjs`      | The UnoCSS preset, colours and shortcuts.                                                                                                                                         |
 | `utils/`              | The class names for Mercury's options, and the icons.                                                                                                                             |

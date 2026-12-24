@@ -14,20 +14,20 @@
   `primary` is a colour in uno.config.mjs.
 -->
 <template>
-  <component
-    :is="tag"
-    v-bind="link"
-    class="flex flex-col gap-4 p-6 no-underline"
+  <article
+    class="relative flex flex-col gap-4 p-6"
     :class="[surface, corners, edge, url ? 'transition-shadow hover:shadow-md' : '']"
   >
     <span class="inline-flex" :class="[side, mark]">
       <MercuryIcon :name="icon" :class="size" />
     </span>
     <div class="flex flex-col gap-2" :class="textAlign === 'center' ? 'text-center' : ''">
-      <h3 class="text-xl font-semibold">{{ text }}</h3>
-      <div v-if="description" class="rich-text" v-html="description" />
+      <component :is="tag" v-bind="link" :class="url ? COVER : ''">
+        <h3 class="text-xl font-semibold">{{ text }}</h3>
+      </component>
+      <div v-if="description" class="rich-text [&_a]:relative [&_a]:z-10" v-html="description" />
     </div>
-  </component>
+  </article>
 </template>
 
 <script>
@@ -41,6 +41,11 @@ const MARK = {
   primary_background: 'rounded-md bg-primary p-2 text-primary-foreground',
   secondary_background: 'rounded-md bg-secondary p-2 text-secondary-foreground',
 }
+
+// The title is the link, and its ::after covers the card, so all of the card
+// can be clicked. The description's own links sit above that cover: a link
+// around the whole card could not hold them.
+const COVER = "no-underline after:absolute after:inset-0 after:content-['']"
 
 export default {
   mixins: [DruxtCanvasComponentMixin],
@@ -57,6 +62,7 @@ export default {
     textAlign: { type: String, default: 'left' },
     url: { type: String, default: '' },
   },
+  data: () => ({ COVER }),
   computed: {
     corners: ({ borderRadius }) => RADIUS[borderRadius],
     edge: ({ backgroundColor }) => (backgroundColor ? '' : 'border border-line'),
@@ -70,8 +76,8 @@ export default {
     side: ({ iconAlign }) => SIDE[iconAlign] || SIDE.left,
     size: ({ iconSize }) => ICON_SIZE[iconSize] || ICON_SIZE.small,
     surface: ({ backgroundColor }) => (backgroundColor ? SURFACE[backgroundColor] : ''),
-    // A card with an address is one link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!url ? 'article' : internal(url) ? 'NuxtLink' : 'a'),
+    // The title's link, to a page of this site or elsewhere.
+    tag: ({ url }) => (!url ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>
