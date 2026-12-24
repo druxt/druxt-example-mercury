@@ -17,6 +17,7 @@ module.exports = {
   // few lines, and the second is tested from outside, as a command.
   collectCoverageFrom: [
     '<rootDir>/scripts/**/*.mjs',
+    '<rootDir>/mock/*.mjs',
     '<rootDir>/demo/module.js',
     '<rootDir>/demo/open.js',
     '<rootDir>/tools/*.mjs',

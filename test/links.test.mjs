@@ -1,11 +1,15 @@
 import { readFileSync } from 'node:fs'
 
-import { describe, expect, test } from '@jest/globals'
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 
-// Nuxt compiles this file as a module. Node reads a .js file here as CommonJS,
-// so it is loaded from its text.
-const source = readFileSync(new URL('../utils/mercury.js', import.meta.url), 'utf8')
-const { internal, linkable } = await import(`data:text/javascript,${encodeURIComponent(source)}`)
+// Nuxt compiles these files as modules. Node reads a .js file here as CommonJS,
+// so they are loaded from their text.
+const load = (file) => {
+  const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+  return import(`data:text/javascript,${encodeURIComponent(source)}`)
+}
+const { internal, linkable } = await load('../utils/mercury.js')
+const { openElsewhere } = await load('../utils/elsewhere.js')
 
 describe('linkable', () => {
   test.each([
@@ -37,5 +41,34 @@ describe('internal', () => {
     expect(internal('/about')).toBe(true)
     expect(internal('//example.com')).toBe(false)
     expect(internal('#content')).toBe(false)
+  })
+})
+
+describe('openElsewhere', () => {
+  /** A click on a link, or on something that is not in one. */
+  const click = (address) => {
+    const link = address && new URL(address, 'http://localhost:3000/')
+    const found = link ? { protocol: link.protocol, host: link.host } : null
+    openElsewhere({ target: { closest: () => found } })
+    return found
+  }
+
+  beforeAll(() => {
+    globalThis.window = { location: { host: 'localhost:3000' } }
+  })
+  afterAll(() => {
+    delete globalThis.window
+  })
+
+  test('opens another site in a new tab', () => {
+    expect(click('https://example.com/a')).toMatchObject({ target: '_blank', rel: 'noopener' })
+  })
+
+  test.each(['/about', '#content', 'mailto:a@example.com', 'tel:+61'])('leaves %s', (address) => {
+    expect(click(address)).not.toHaveProperty('target')
+  })
+
+  test('leaves a click that is not on a link', () => {
+    expect(click('')).toBeNull()
   })
 })

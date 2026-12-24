@@ -9,6 +9,8 @@ import { address, hold, spare } from './loading.mjs'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 // The mock's preset: Drupal CMS's Mercury Demo site, with its Canvas pages.
 const PRESET = 'mercury'
+// What this demo's Drupal answers on top of the recording.
+const EXTENSION = resolve(ROOT, 'mock/extension.mjs')
 // The mock listens on this machine alone. The browser never calls it: every
 // Drupal request goes through the site's own origin.
 const MOCK_HOST = '127.0.0.1'
@@ -47,7 +49,16 @@ export const backend = (env = process.env) => {
  * @param {number} port - The port to listen on.
  * @returns {string[]} The arguments.
  */
-export const mockArgs = (port) => ['serve', PRESET, '--port', String(port), '--host', MOCK_HOST]
+export const mockArgs = (port) => [
+  'serve',
+  PRESET,
+  '--port',
+  String(port),
+  '--host',
+  MOCK_HOST,
+  '--extension',
+  EXTENSION,
+]
 
 /**
  * Takes an option out of Nuxt's arguments, in each way it can be written.

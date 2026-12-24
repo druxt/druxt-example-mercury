@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { EventEmitter } from 'node:events'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -161,7 +161,20 @@ describe('backend', () => {
 
 describe('mockArgs', () => {
   test('serves the Mercury preset on the port, on this machine alone', () => {
-    expect(mockArgs(4100)).toEqual(['serve', 'mercury', '--port', '4100', '--host', '127.0.0.1'])
+    expect(mockArgs(4100).slice(0, 6)).toEqual([
+      'serve',
+      'mercury',
+      '--port',
+      '4100',
+      '--host',
+      '127.0.0.1',
+    ])
+  })
+
+  test("adds the demo's own answers, from a file that is there", () => {
+    const [option, file] = mockArgs(4100).slice(6)
+    expect(option).toBe('--extension')
+    expect(existsSync(file)).toBe(true)
   })
 })
 
@@ -546,7 +559,7 @@ describe('main', () => {
   }
   const mock = {
     program: 'decoupled-drupal-mock',
-    args: ['serve', 'mercury', '--port', '3005', '--host', '127.0.0.1'],
+    args: mockArgs(3005),
     env: undefined,
   }
   const api = 'http://127.0.0.1:3005/jsonapi'
@@ -643,7 +656,7 @@ describe('main', () => {
     const use = { ...parts(), env: { DRUXT_MOCK_PORT: '4100' } }
     await main(['build'], use)
     expect(use.calls).toEqual([
-      ['add', { ...mock, args: ['serve', 'mercury', '--port', '4100', '--host', '127.0.0.1'] }],
+      ['add', { ...mock, args: mockArgs(4100) }],
       ['ready', { url: 'http://127.0.0.1:4100/jsonapi' }],
       ['add', nuxt(['build'], '', 'http://127.0.0.1:4100')],
     ])

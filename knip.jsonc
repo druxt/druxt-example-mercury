@@ -4,6 +4,7 @@
     ".": {
       "entry": [
         "scripts/dev.mjs",
+        "mock/extension.mjs",
         "nuxt.config.js",
         "uno.config.mjs",
         "plugins/*.js",
@@ -13,6 +14,7 @@
       ],
       "project": [
         "scripts/**/*.mjs",
+        "mock/**/*.mjs",
         "test/**/*.test.mjs",
         "components/**/*.vue",
         "layouts/**/*.vue",

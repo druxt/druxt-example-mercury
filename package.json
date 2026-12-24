@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/dev.mjs build",
-    "mock": "decoupled-drupal-mock serve mercury --port 3005",
+    "mock": "decoupled-drupal-mock serve mercury --port 3005 --extension mock/extension.mjs",
     "test": "node tools/run.mjs test",
     "test:smoke": "npm test --prefix test",
     "test:smoke:install": "npm ci --prefix test",

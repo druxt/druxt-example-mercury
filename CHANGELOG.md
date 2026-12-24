@@ -28,6 +28,9 @@ Changes to this example are recorded here. The format is
   main menu and the "Page not found" page, by headings, links and visible
   text.
 - A guide with four things to try, in `DEMO.md` and on the card in the site.
+- Addresses for the front page's "View documentation" and "Get started"
+  buttons, which have none in Drupal CMS's template.
+- A link to another site opens in a new tab, so it works in a preview frame.
 
 ### Removed
 
