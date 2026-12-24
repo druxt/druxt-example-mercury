@@ -33,8 +33,7 @@ browser.
   visible text. No class selectors and no framework globals such as
   `window.$nuxt`, so the same spec can pass on a later Nuxt.
 - **The Canvas wrappers and the screenshots are GPL-2.0-or-later, and the rest
-  is MIT.** `docs/poster.webp` and `docs/poster-wide.webp` show the template's
-  art. The
+  is MIT.** The screenshots in `docs/` show the template's art. The
   wrappers in `components/druxt/canvas/sdc/mercury/` and the class tables in
   `utils/mercury.js` follow the Mercury theme's templates. Code taken from the
   theme goes there and nowhere else.
@@ -110,9 +109,10 @@ which is `components/druxt/canvas/sdc/mercury/CardIcon.vue`.
 
 - Inputs arrive as props in camelCase. An input named `style` or `class`
   cannot be a prop in Vue 2: read it from `canvas.inputs`.
-- A wrapper for a code component, `js.*`, is named in full at the top of
-  `components/`. Nuxt 2 drops a folder's name from a component's name when the
-  file's name starts with a word of it.
+- A wrapper for a code component is in `components/druxt/canvas/js/druxt/`:
+  `js.druxt_card` is `Card.vue` there. Do not name a file `DruxtCard.vue`.
+  Nuxt 2 drops the folders' names from a component's name when the file's own
+  name begins with one of them.
 - UnoCSS writes a class only when it reads the name in a file. Where a class
   name arrives from Drupal as a value, list the names the wrapper can be sent,
   as `Heading.vue` and `Text.vue` do.
