@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Change every heading at once",
+    "body": "Drupal builds this page in Canvas, from components. Each heading is one of them, and one Vue file here draws them all. Open the file, swap the line marked - for the line marked +, and save. The headings of the page's sections change as you save, with no reload.",
+    "file": "components/druxt/canvas/sdc/mercury/Heading.vue",
+    "find": "{{ headingText }}",
+    "change": "Druxt: {{ headingText }}",
+    "to": "/",
+    "go": "Go to the front page"
+  },
+  {
+    "title": "Restyle the cards with UnoCSS",
+    "body": "The classes in these files are UnoCSS utilities, named as Tailwind names them. UnoCSS writes the CSS for a class the first time it sees it in a file. Swap the line marked - for the line marked + and save: the title of every card on the front page turns blue and slants.",
+    "file": "components/druxt/canvas/sdc/mercury/CardIcon.vue",
+    "find": "<h3 class=\"text-xl font-semibold\">{{ text }}</h3>",
+    "change": "<h3 class=\"text-xl font-semibold italic text-primary\">{{ text }}</h3>",
+    "to": "/",
+    "go": "Go to the front page"
+  },
+  {
+    "title": "See what Drupal sends",
+    "body": "There is no Drupal site here. A mock replays the answers a real Drupal CMS site gave, and Druxt cannot tell the difference. The link shows the Canvas pages as Drupal's JSON:API sends them: each has a list of components, and each component the values an editor gave it. The file shows how the site reaches the mock.",
+    "file": "nuxt.config.js",
+    "find": "baseUrl: backend",
+    "href": "/jsonapi/canvas_page/canvas_page",
+    "go": "Open the Canvas pages as JSON"
+  },
+  {
+    "title": "Change the frame around every page",
+    "body": "The header, with Drupal's main menu, and the footer are the site's layout. Swap the line marked - for the line marked + and save: the footer of every page changes.",
+    "file": "layouts/default.vue",
+    "find": "<p><strong>Mercury Demo</strong>, a Drupal CMS site rendered by Druxt.</p>",
+    "change": "<p><strong>Mercury Demo</strong>, a Drupal CMS site I have changed.</p>",
+    "to": "/base-components",
+    "go": "Go to the base components"
+  }
+]

@@ -1,0 +1,40 @@
+<!-- The frame around every page: the header with Drupal's main menu, the
+     page, and the footer. In Drupal this frame is Mercury's Canvas page
+     variant, which @druxt-contrib/canvas does not render, so it is drawn
+     here. -->
+<template>
+  <div class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded focus:bg-background focus:px-4 focus:py-2"
+      >Skip to content</a
+    >
+    <header class="sticky top-0 z-10 border-b border-line bg-background">
+      <div class="page-width flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4">
+        <NuxtLink to="/" class="text-xl font-semibold tracking-tight no-underline">Mercury Demo</NuxtLink>
+        <!-- DruxtMenu writes the links, and components/druxt/menu/Default.vue
+             the list around them. The classes here reach the links from
+             outside. -->
+        <nav
+          aria-label="Main"
+          class="[&_a.nuxt-link-exact-active]:text-primary [&_a:hover]:text-primary [&_a]:font-medium [&_a]:no-underline"
+        >
+          <DruxtMenu name="main" />
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="flex-1">
+      <Nuxt />
+    </main>
+
+    <footer class="border-t border-line bg-muted text-muted-foreground">
+      <div class="page-width flex flex-wrap items-center justify-between gap-4 py-8 text-sm">
+        <p><strong>Mercury Demo</strong>, a Drupal CMS site rendered by Druxt.</p>
+        <nav aria-label="Footer" class="[&_a]:underline">
+          <DruxtMenu name="footer" />
+        </nav>
+      </div>
+    </footer>
+  </div>
+</template>

@@ -1,0 +1,26 @@
+{
+  "name": "mercury",
+  "title": "Drupal CMS Mercury",
+  "description": "Drupal CMS's Mercury Demo site on Nuxt 2: Canvas pages rendered through Druxt wrapper components, styled with UnoCSS.",
+  "poster": "docs/poster.webp",
+  "posterWide": "docs/poster-wide.webp",
+  "druxt": "1.0.x",
+  "renderer": "nuxt",
+  "rendererVersion": "2",
+  "ui": "unocss",
+  "preset": "mercury",
+  "drupal": false,
+  "features": ["canvas", "router", "menu", "metatags", "views"],
+  "drupalOnly": ["views"],
+  "license": "MIT AND GPL-2.0-or-later",
+  "links": {
+    "repository": "https://github.com/druxt/druxt-example-mercury",
+    "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-mercury/tree/1.0.x"
+  },
+  "stackblitz": {
+    "repo": "druxt/druxt-example-mercury",
+    "branch": "1.0.x",
+    "file": "components/druxt/canvas/sdc/mercury/Heading.vue",
+    "view": "both"
+  }
+}
