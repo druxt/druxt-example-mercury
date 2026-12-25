@@ -58,7 +58,7 @@ test.describe('smoke', () => {
     ).toBeVisible()
     await expect(content(page).getByText('Mercury 1.0', { exact: true })).toBeVisible()
     await expect(content(page).getByText(/Tailwind-based component library/)).toBeVisible()
-    await expect(content(page).getByRole('button', { name: 'View documentation' })).toBeVisible()
+    await expect(content(page).getByRole('link', { name: 'View documentation' })).toBeVisible()
     await expect(content(page).getByRole('link', { name: 'Component library' })).toBeVisible()
     await expect(content(page).getByRole('img', { name: 'Mercury hero image' })).toBeVisible()
     // Cards in a section's grid, with the text an editor wrote in each.
@@ -77,6 +77,32 @@ test.describe('smoke', () => {
     await expect(
       content(page).getByRole('img', { name: /Drupal Canvas drag-and-drop visual page builder/ })
     ).toBeVisible()
+  })
+
+  test("the front page's buttons lead somewhere", async ({ page, context }) => {
+    // Another site is not this test's to reach.
+    await context.route(/^https:/, (route) => route.fulfill({ body: 'Elsewhere' }))
+    await page.goto('/')
+    // The demo's card covers the second button at this width.
+    await page.getByRole('button', { name: 'Hide', exact: true }).click()
+    for (const [name, address] of [
+      ['View documentation', 'https://git.drupalcode.org/project/mercury'],
+      ['Get started', 'https://www.drupal.org/project/mercury_demo'],
+    ]) {
+      const opened = context.waitForEvent('page')
+      await content(page).getByRole('link', { name, exact: true }).click()
+      await expect(await opened).toHaveURL(address)
+    }
+  })
+
+  test("a link to another site in Drupal's text opens a new tab", async ({ page, context }) => {
+    await context.route(/^https:/, (route) => route.fulfill({ body: 'Elsewhere' }))
+    await page.goto('/')
+    await content(page).getByText('How do I customize Mercury?', { exact: true }).click()
+    const opened = context.waitForEvent('page')
+    await content(page).locator('a[href*="CUSTOMIZING.md"]').first().click()
+    await expect(await opened).toHaveURL(/CUSTOMIZING\.md/)
+    await expect(page).toHaveURL(/\/$/)
   })
 
   test('the server sends the front page with its components in it', async ({ page }) => {

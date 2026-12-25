@@ -64,10 +64,11 @@ browser.
 | `components/`      | A wrapper for each Canvas component, and the parts they share          |
 | `layouts/`         | The header, the footer and the "Page not found" page                   |
 | `uno.config.mjs`   | UnoCSS: the preset, the colours and the shortcuts                      |
-| `utils/`           | Class names for Mercury's options, and the icons                       |
+| `utils/`           | Class names for Mercury's options, the icons, and where links open     |
 | `DEMO.md`, `demo/` | The first-visit guide, and demo mode: the card of steps in the site    |
 | `scripts/`         | What `npm run dev` runs: the mock, the loading page, then Nuxt         |
-| `test/`            | Jest tests for `scripts/`, `demo/` and `tools/`, and the smoke spec    |
+| `mock/`            | What this demo's Drupal answers on top of the mock's recording         |
+| `test/`            | Jest tests for the scripts, the mock and the tools, and the smoke spec |
 | `tools/`           | The lint and test tools, their configuration and the repository checks |
 | `.githooks/`       | Committed hooks, enabled by `npm run tools:install`                    |
 | `.gitlab/scripts/` | Content checks, copied from the standard                               |
@@ -109,10 +110,11 @@ which is `components/druxt/canvas/sdc/mercury/CardIcon.vue`.
 
 - Inputs arrive as props in camelCase. An input named `style` or `class`
   cannot be a prop in Vue 2: read it from `canvas.inputs`.
-- A wrapper for a code component is in `components/druxt/canvas/js/druxt/`:
-  `js.druxt_card` is `Card.vue` there. Do not name a file `DruxtCard.vue`.
-  Nuxt 2 drops the folders' names from a component's name when the file's own
-  name begins with one of them.
+- A wrapper for a code component is in `components/druxt/canvas/js/`, where its
+  id says: `js.acme_banner` is `AcmeBanner.vue`, and `js.druxt_card` is
+  `druxt/Card.vue`. The word "druxt" has to be a folder: Nuxt 2 drops the
+  folders' names from a component's name when the file's own name begins with
+  one of them.
 - UnoCSS writes a class only when it reads the name in a file. Where a class
   name arrives from Drupal as a value, list the names the wrapper can be sent,
   as `Heading.vue` and `Text.vue` do.

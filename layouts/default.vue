@@ -3,7 +3,10 @@
      variant, which @druxt-contrib/canvas does not render, so it is drawn
      here. -->
 <template>
-  <div class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+  <div
+    class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased"
+    @click.capture="openElsewhere"
+  >
     <a
       href="#content"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded focus:bg-background focus:px-4 focus:py-2"
@@ -38,3 +41,11 @@
     </footer>
   </div>
 </template>
+
+<script>
+import { openElsewhere } from '~/utils/elsewhere'
+
+export default {
+  methods: { openElsewhere },
+}
+</script>
