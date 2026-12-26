@@ -8,7 +8,7 @@ Changes to this example are recorded here. The format is
 ### Added
 
 - The example: Drupal CMS's Mercury Demo site on Druxt 0.26.0 and Nuxt 2,
-  from decoupled-drupal-mock's Mercury preset, 1.0.0-alpha.5, with no Drupal
+  from decoupled-drupal-mock's Mercury preset, 1.0.0-alpha.6, with no Drupal
   site. It starts from
   [druxt-drupal-mock-umami](https://github.com/druxt/druxt-drupal-mock-umami),
   whose scripts, guide, tools and pipeline it keeps.
