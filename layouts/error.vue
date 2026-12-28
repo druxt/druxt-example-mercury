@@ -2,6 +2,7 @@
 <template>
   <div class="page-width flex flex-col items-start gap-4 py-24">
     <DruxtExampleNote
+      v-if="error.statusCode === 404"
       file="layouts/error.vue"
       body="Druxt Router asks Drupal what is at each address before it draws a page. Drupal found nothing at this one, so Nuxt shows this file, with the status that Drupal gave."
     />
