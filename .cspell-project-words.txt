@@ -16,6 +16,7 @@ nuxt
 nuxtjs
 opencode
 pipx
+preflights
 reflows
 Segoe
 stackblitz

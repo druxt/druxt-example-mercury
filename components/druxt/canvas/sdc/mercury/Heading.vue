@@ -2,10 +2,8 @@
   Mercury's heading, `sdc.mercury.heading`: every heading on a Canvas page.
 
   TRY IT
-  Swap the {{ headingText }} line below, the - line for the + line:
-    - {{ headingText }}
-    + Druxt: {{ headingText }}
-  and save. Every heading on the page changes, with no reload.
+  Step 1 of "Try it", in the bar, has the line to change and what to change it
+  to. Every heading on the page changes, with no reload.
 
   HOW IT WORKS
   @druxt-contrib/canvas looks for a component named after the Canvas

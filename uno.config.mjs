@@ -55,6 +55,18 @@ export default {
     'text-align-center': 'text-center',
   },
 
+  // The header stays under the examples' bar as the page scrolls. A link to a
+  // heading, and the panels the bar opens, start below them both. One line for
+  // each: UnoCSS's webpack plugin puts this in a string as it is, and a line
+  // break in it would end the string.
+  preflights: [
+    {
+      getCSS: () =>
+        'html{scroll-padding-top:calc(var(--druxt-example-bar-height,0px) + 5rem)}' +
+        'html{--druxt-example-panel-top:5rem}',
+    },
+  ],
+
   // Classes that are in no file here, only in the HTML Drupal sends.
   safelist: ['text-align-center'],
 }

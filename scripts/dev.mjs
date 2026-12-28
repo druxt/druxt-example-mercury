@@ -1,8 +1,13 @@
-// Starts the mock's Mercury preset, waits for it to answer, then starts the
-// Nuxt dev server: Druxt reads Drupal's schemas as it starts. Stops both when
-// either exits. With DRUXT_BASE_URL set, the site reads that Drupal and no
-// mock starts. A loading page answers on the site's port until Nuxt has
-// something to show. The work is in start.mjs, where tests can reach it.
-import { main } from './start.mjs'
+// Starts the recorded Mercury Drupal, then Nuxt: Druxt reads Drupal's schemas as
+// it starts. A loading page answers on the site's port until Nuxt has something
+// to show. With DRUXT_BASE_URL set, the site reads that Drupal and no recording
+// starts.
+import { fileURLToPath } from 'node:url'
 
-await main(process.argv.slice(2))
+import { start } from '@druxt/example-tools/start'
+
+// What this example's Drupal answers on top of the recording.
+const extension = fileURLToPath(new URL('../mock/extension.mjs', import.meta.url))
+
+// The recording: Drupal CMS's Mercury Demo site, with its Canvas pages.
+await start({ preset: 'mercury', extension })

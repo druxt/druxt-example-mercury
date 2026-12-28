@@ -27,12 +27,13 @@
   },
   "dependencies": {
     "@druxt-contrib/canvas": "0.1.0",
+    "@druxt/example-tools": "1.0.0-alpha.0",
     "@unocss/preset-wind": "0.64.1",
     "@unocss/reset": "0.64.1",
     "@unocss/webpack": "0.64.1",
     "axios": "0.35.0",
-    "decoupled-drupal-mock": "1.0.0-alpha.6",
-    "decoupled-drupal-mock-mercury": "1.0.0-alpha.6",
+    "decoupled-drupal-mock": "1.0.0-alpha.7",
+    "decoupled-drupal-mock-mercury": "1.0.0-alpha.7",
     "druxt-site": "0.16.0",
     "nuxt": "2.18.1",
     "webpack": "4.47.0"

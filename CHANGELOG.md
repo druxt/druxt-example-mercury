@@ -8,7 +8,7 @@ Changes to this example are recorded here. The format is
 ### Added
 
 - The example: Drupal CMS's Mercury Demo site on Druxt 0.26.0 and Nuxt 2,
-  from decoupled-drupal-mock's Mercury preset, 1.0.0-alpha.6, with no Drupal
+  from decoupled-drupal-mock's Mercury preset, 1.0.0-alpha.7, with no Drupal
   site. It starts from
   [druxt-drupal-mock-umami](https://github.com/druxt/druxt-drupal-mock-umami),
   whose scripts, guide, tools and pipeline it keeps.
@@ -27,7 +27,13 @@ Changes to this example are recorded here. The format is
   own in `test/`: the front page, two more Canvas pages, the accordion, the
   main menu and the "Page not found" page, by headings, links and visible
   text.
-- A guide with four things to try, in `DEMO.md` and on the card in the site.
+- Four things to try, in `DEMO.md` and in the site.
+- The bar that the Druxt examples share, from `@druxt/example-tools`. "Try it"
+  has the four changes. "Components" names each part of a page, and shows the
+  code of the file that drew it. The notes explain a Canvas page, a menu
+  inside one and an address Drupal does not know, and show what Drupal answered.
+  The name in the bar goes to the other Druxt examples. The package also has
+  the scripts that start the site.
 - Addresses for the front page's "View documentation" and "Get started"
   buttons, which have none in Drupal CMS's template.
 - A link to another site opens in a new tab, so it works in a preview frame.
