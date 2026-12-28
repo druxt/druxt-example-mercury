@@ -35,6 +35,6 @@
     "change": "<p><strong>Mercury Demo</strong>, a Drupal CMS site I have changed.</p>",
     "to": "/base-components",
     "go": "Go to the base components",
-    "spotlight": "footer p"
+    "spotlight": "footer.bg-muted p"
   }
 ]

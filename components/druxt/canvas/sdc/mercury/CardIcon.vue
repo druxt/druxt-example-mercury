@@ -3,10 +3,8 @@
   text, and a link when the card has an address.
 
   TRY IT
-  Swap the <h3> line below, the - line for the + line:
-    - <h3 class="text-xl font-semibold">{{ text }}</h3>
-    + <h3 class="text-xl font-semibold italic text-primary">{{ text }}</h3>
-  and save. The title of every card turns blue and slants.
+  Step 2 of "Try it", in the bar, has the line to change and what to change it
+  to. The title of every card turns blue and slants.
 
   HOW IT WORKS
   The classes are UnoCSS utilities, named as Tailwind names them. UnoCSS

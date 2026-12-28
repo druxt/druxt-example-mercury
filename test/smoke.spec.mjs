@@ -127,6 +127,21 @@ test.describe('smoke: the example tools', () => {
     await expect(panel(page, 'CardIcon.vue')).toContainText('sdc.mercury.card-icon')
   })
 
+  // A page can have a part that looks like it, from a file the step leaves alone.
+  test('"Show me" lights the part that the step changes', async ({ page }) => {
+    await page.goto('/')
+    const steps = panel(page, 'Try it')
+    await press(bar(page).getByRole('button', { name: 'Try it' }), 'aria-expanded', 'true')
+    await steps.getByRole('button', { name: 'Change the frame around every page' }).click()
+    await steps.getByRole('link', { name: 'Go to the base components' }).click()
+    await page.waitForURL('**/base-components')
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await steps.getByRole('button', { name: 'Show me' }).click()
+    await expect(page.locator('.druxt-example-lit')).toContainText(
+      'Mercury Demo, a Drupal CMS site'
+    )
+  })
+
   test('the bar does not cover the link to the content', async ({ page }) => {
     await page.goto('/')
     const skip = page.getByRole('link', { name: 'Skip to content' })
