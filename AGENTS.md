@@ -19,8 +19,8 @@ browser.
   StackBlitz cannot be tested from the pipeline, so say when a change to
   `scripts/` has not been tried there.
 - **`DRUXT_BASE_URL` names a real Drupal, and then no mock starts.** Every
-  place that reads Drupal's address reads it from there: `scripts/start.mjs`
-  and `nuxt.config.js`.
+  place that reads Drupal's address reads it from there:
+  `@druxt/example-tools/start` and `nuxt.config.js`.
 - **`example.json` is a contract.** The list of Druxt examples reads it and
   checks this repository against it: the fields, a `dev` script, the smoke
   spec at `test/smoke.spec.mjs`, the StackBlitz link and `DRUXT_BASE_URL` in
@@ -65,10 +65,11 @@ browser.
 | `layouts/`         | The header, the footer and the "Page not found" page                   |
 | `uno.config.mjs`   | UnoCSS: the preset, the colours and the shortcuts                      |
 | `utils/`           | Class names for Mercury's options, the icons, and where links open     |
-| `DEMO.md`, `demo/` | The first-visit guide, and demo mode: the card of steps in the site    |
-| `scripts/`         | What `npm run dev` runs: the mock, the loading page, then Nuxt         |
+| `DEMO.md`          | The first-visit guide                                                  |
+| `guide.json`       | The same steps, for "Try it" in the site                               |
+| `scripts/`         | What `npm run dev` runs: `@druxt/example-tools` with this preset       |
 | `mock/`            | What this demo's Drupal answers on top of the mock's recording         |
-| `test/`            | Jest tests for the scripts, the mock and the tools, and the smoke spec |
+| `test/`            | Jest tests for the guide, the mock and the tools, and the smoke spec   |
 | `tools/`           | The lint and test tools, their configuration and the repository checks |
 | `.githooks/`       | Committed hooks, enabled by `npm run tools:install`                    |
 | `.gitlab/scripts/` | Content checks, copied from the standard                               |
@@ -94,8 +95,8 @@ npm run lint:audit     # advisories, against the accepted list
 
 Node 22 for the tools, pinned in `.mise.toml`. The site runs on Node 18 and
 later. Nuxt 2 builds with webpack 4, which needs Node's legacy OpenSSL
-provider on Node 17 and later; `scripts/start.mjs` sets it. npm is pinned in
-`packageManager`, and the pipeline takes it through corepack.
+provider on Node 17 and later; `@druxt/example-tools/start` sets it. npm is
+pinned in `packageManager`, and the pipeline takes it through corepack.
 
 UnoCSS stays on 0.64: later releases of its webpack plugin need webpack 5,
 and Nuxt 2 builds with webpack 4. Its packages are ES modules, so the

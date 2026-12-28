@@ -5,7 +5,7 @@
  * template: they are for the site's editor to fill in. This gives them one, as
  * an editor would. The recording itself is unchanged.
  *
- * Loaded by `decoupled-drupal-mock serve --extension`: scripts/start.mjs.
+ * Loaded by `decoupled-drupal-mock serve --extension`: scripts/dev.mjs.
  */
 
 /** The address of each button, by its component's ID on the page. */

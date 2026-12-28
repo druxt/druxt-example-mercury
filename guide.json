@@ -6,7 +6,8 @@
     "find": "{{ headingText }}",
     "change": "Druxt: {{ headingText }}",
     "to": "/",
-    "go": "Go to the front page"
+    "go": "Go to the front page",
+    "spotlight": "main h2"
   },
   {
     "title": "Restyle the cards with UnoCSS",
@@ -15,7 +16,8 @@
     "find": "<h3 class=\"text-xl font-semibold\">{{ text }}</h3>",
     "change": "<h3 class=\"text-xl font-semibold italic text-primary\">{{ text }}</h3>",
     "to": "/",
-    "go": "Go to the front page"
+    "go": "Go to the front page",
+    "spotlight": "main article h3"
   },
   {
     "title": "See what Drupal sends",
@@ -32,6 +34,7 @@
     "find": "<p><strong>Mercury Demo</strong>, a Drupal CMS site rendered by Druxt.</p>",
     "change": "<p><strong>Mercury Demo</strong>, a Drupal CMS site I have changed.</p>",
     "to": "/base-components",
-    "go": "Go to the base components"
+    "go": "Go to the base components",
+    "spotlight": "footer p"
   }
 ]

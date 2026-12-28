@@ -9,7 +9,6 @@
         "uno.config.mjs",
         "plugins/*.js",
         "layouts/*.vue",
-        "demo/{module,plugin}.js",
         "test/**/*.test.mjs",
       ],
       "project": [
@@ -20,15 +19,14 @@
         "layouts/**/*.vue",
         "plugins/**/*.js",
         "utils/**/*.js",
-        "demo/**/*.{js,vue}",
         "uno.config.mjs",
       ],
       // None of these is imported by the site's own files. The mock's command
       // loads the preset's package by the preset's name. axios and webpack are
       // named so that the version installed at the root, which Druxt and
-      // Nuxt 2 load, is the one chosen here. scripts/start.mjs runs nuxt as a
-      // command. uno.css is no package: UnoCSS's webpack plugin answers the
-      // import in plugins/unocss.js with the styles it wrote.
+      // Nuxt 2 load, is the one chosen here. @druxt/example-tools runs
+      // nuxt as a command. uno.css is no package: UnoCSS's webpack plugin
+      // answers the import in plugins/unocss.js with the styles it wrote.
       "ignoreDependencies": ["axios", "decoupled-drupal-mock-*", "nuxt", "uno.css", "webpack"],
     },
     // The smoke spec and Playwright, a package of their own for the same

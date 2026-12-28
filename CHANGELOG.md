@@ -27,7 +27,13 @@ Changes to this example are recorded here. The format is
   own in `test/`: the front page, two more Canvas pages, the accordion, the
   main menu and the "Page not found" page, by headings, links and visible
   text.
-- A guide with four things to try, in `DEMO.md` and on the card in the site.
+- Four things to try, in `DEMO.md` and in the site.
+- The bar that the Druxt examples share, from `@druxt/example-tools`. "Try it"
+  has the four changes. "Components" names each part of a page, and shows the
+  code of the file that drew it. The notes explain a Canvas page, a menu
+  inside one and an address Drupal does not know, and show what Drupal answered.
+  The name in the bar goes to the other Druxt examples. The package also has
+  the scripts that start the site.
 - Addresses for the front page's "View documentation" and "Get started"
   buttons, which have none in Drupal CMS's template.
 - A link to another site opens in a new tab, so it works in a preview frame.
