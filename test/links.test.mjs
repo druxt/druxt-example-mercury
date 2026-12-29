@@ -8,7 +8,7 @@ const load = (file) => {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
   return import(`data:text/javascript,${encodeURIComponent(source)}`)
 }
-const { internal, linkable } = await load('../utils/mercury.js')
+const { linkable } = await load('../utils/mercury.js')
 const { openElsewhere } = await load('../utils/elsewhere.js')
 
 describe('linkable', () => {
@@ -33,14 +33,6 @@ describe('linkable', () => {
     'data:text/html,a',
   ])('does not link to %j', (address) => {
     expect(linkable(address)).toBe(false)
-  })
-})
-
-describe('internal', () => {
-  test('is a path of this site, and no other address', () => {
-    expect(internal('/about')).toBe(true)
-    expect(internal('//example.com')).toBe(false)
-    expect(internal('#content')).toBe(false)
   })
 })
 

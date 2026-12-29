@@ -10,21 +10,21 @@
       <span v-if="currencyCode" class="text-base font-normal text-slate-600">{{ currencyCode }}</span>
     </p>
     <div v-if="text" class="rich-text text-sm" v-html="text" />
-    <component
-      :is="tag"
+    <!-- With no address it is a button that does nothing yet, as in Drupal. -->
+    <MercuryLink
       v-if="buttonLabel"
-      v-bind="link"
+      :url="buttonUrl"
+      tag="button"
       class="mt-auto rounded-md border px-4 py-2 text-center font-medium no-underline"
       :class="promote ? 'border-primary bg-primary text-primary-foreground' : 'border-line bg-secondary text-secondary-foreground'"
     >
       {{ buttonLabel }}
-    </component>
+    </MercuryLink>
   </article>
 </template>
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal, linkable } from '~/utils/mercury'
 
 export default {
   mixins: [DruxtCanvasComponentMixin],
@@ -44,10 +44,6 @@ export default {
   computed: {
     amount: ({ currencySymbol, price, symbolPosition }) =>
       symbolPosition === 'after' ? `${price}${currencySymbol}` : `${currencySymbol}${price}`,
-    link: ({ buttonUrl, tag }) =>
-      tag === 'NuxtLink' ? { to: buttonUrl } : tag === 'a' ? { href: buttonUrl } : { type: 'button' },
-    // With no address it is a button that does nothing yet, as in Drupal.
-    tag: ({ buttonUrl }) => (!linkable(buttonUrl) ? 'button' : internal(buttonUrl) ? 'NuxtLink' : 'a'),
   },
 }
 </script>
