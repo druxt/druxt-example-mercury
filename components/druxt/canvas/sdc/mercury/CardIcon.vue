@@ -20,9 +20,9 @@
       <MercuryIcon :name="icon" :class="size" />
     </span>
     <div class="flex flex-col gap-2" :class="textAlign === 'center' ? 'text-center' : ''">
-      <component :is="tag" v-bind="link" :class="url ? COVER : ''">
+      <MercuryLink :url="url" tag="div" :class="url ? COVER : ''">
         <h3 class="text-xl font-semibold">{{ text }}</h3>
-      </component>
+      </MercuryLink>
       <div v-if="description" class="rich-text [&_a]:relative [&_a]:z-10" v-html="description" />
     </div>
   </article>
@@ -30,7 +30,7 @@
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { ICON_SIZE, RADIUS, SURFACE, internal, linkable } from '~/utils/mercury'
+import { ICON_SIZE, RADIUS, SURFACE } from '~/utils/mercury'
 
 const SIDE = { left: 'self-start', center: 'self-center', right: 'self-end' }
 // The icon alone, or on a filled square.
@@ -64,7 +64,6 @@ export default {
   computed: {
     corners: ({ borderRadius }) => RADIUS[borderRadius],
     edge: ({ backgroundColor }) => (backgroundColor ? '' : 'border border-line'),
-    link: ({ tag, url }) => (tag === 'NuxtLink' ? { to: url } : tag === 'a' ? { href: url } : {}),
     // On the primary ground a primary icon would not show, so it takes the
     // ground's own text colour.
     mark: ({ backgroundColor, iconStyle }) =>
@@ -74,8 +73,6 @@ export default {
     side: ({ iconAlign }) => SIDE[iconAlign] || SIDE.left,
     size: ({ iconSize }) => ICON_SIZE[iconSize] || ICON_SIZE.small,
     surface: ({ backgroundColor }) => (backgroundColor ? SURFACE[backgroundColor] : ''),
-    // The title's link, to a page of this site or elsewhere.
-    tag: ({ url }) => (!linkable(url) ? 'div' : internal(url) ? 'NuxtLink' : 'a'),
   },
 }
 </script>

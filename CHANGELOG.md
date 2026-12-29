@@ -38,6 +38,11 @@ Changes to this example are recorded here. The format is
   buttons, which have none in Drupal CMS's template.
 - A link to another site opens in a new tab, so it works in a preview frame.
 
+### Fixed
+
+- A button, card or heading that links to a file in Drupal opens the file. It
+  went to "Page not found" before.
+
 ### Removed
 
 - The Umami theme, its packed UI package, the language routing overlay and

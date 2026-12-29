@@ -1,19 +1,18 @@
 <template>
-  <component
-    :is="tag"
-    v-bind="link"
+  <MercuryLink
+    :url="url"
+    tag="span"
     class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium no-underline"
     :class="look"
   >
     <MercuryIcon v-if="icon && iconFirst" :name="icon" class="h-4 w-4" />
     {{ label }}
     <MercuryIcon v-if="icon && !iconFirst" :name="icon" class="h-4 w-4" />
-  </component>
+  </MercuryLink>
 </template>
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal, linkable } from '~/utils/mercury'
 
 const STYLES = {
   primary: 'bg-primary text-primary-foreground',
@@ -32,8 +31,6 @@ export default {
   },
   computed: {
     look: ({ canvas }) => STYLES[(canvas.inputs || {}).style] || STYLES.primary,
-    tag: ({ url }) => (!linkable(url) ? 'span' : internal(url) ? 'NuxtLink' : 'a'),
-    link: ({ tag, url }) => (tag === 'NuxtLink' ? { to: url } : tag === 'a' ? { href: url } : {}),
   },
 }
 </script>

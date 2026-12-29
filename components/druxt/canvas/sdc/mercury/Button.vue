@@ -1,19 +1,21 @@
 <template>
-  <component
-    :is="tag"
-    v-bind="link"
+  <!-- A button with an address is a link. One with none is a button that does
+       nothing yet, as in Drupal. -->
+  <MercuryLink
+    :url="disabled ? '' : href"
+    tag="button"
+    :disabled="disabled"
     class="inline-flex items-center justify-center gap-2 rounded-md border font-medium no-underline transition-colors"
     :class="[look, scale, mobileWidth ? 'w-full sm:w-auto' : '', disabled ? 'cursor-not-allowed opacity-50' : '']"
   >
     <MercuryIcon v-if="icon && iconFirst" :name="icon" class="h-4 w-4" />
     {{ label }}
     <MercuryIcon v-if="icon && !iconFirst" :name="icon" class="h-4 w-4" />
-  </component>
+  </MercuryLink>
 </template>
 
 <script>
 import { DruxtCanvasComponentMixin } from '@druxt-contrib/canvas'
-import { internal, linkable } from '~/utils/mercury'
 
 const VARIANTS = {
   primary: 'border-primary bg-primary text-primary-foreground hover:bg-blue-800',
@@ -43,12 +45,6 @@ export default {
   computed: {
     look: ({ variant }) => VARIANTS[variant] || VARIANTS.primary,
     scale: ({ size }) => SIZES[size] || SIZES.medium,
-    // A button with an address is a link. One with none is a button that does
-    // nothing yet, as in Drupal.
-    tag: ({ disabled, href }) =>
-      !linkable(href) || disabled ? 'button' : internal(href) ? 'NuxtLink' : 'a',
-    link: ({ disabled, href, tag }) =>
-      tag === 'NuxtLink' ? { to: href } : tag === 'a' ? { href } : { type: 'button', disabled },
   },
 }
 </script>

@@ -270,6 +270,24 @@ test.describe('smoke', () => {
     ).toBeVisible()
   })
 
+  test('a button to a file in Drupal opens the file', async ({ page }) => {
+    const file = '/sites/default/files/report.txt'
+    await page.route(`**${file}`, (route) => route.fulfill({ body: 'The yearly report' }))
+    // No button on the recorded pages leads to a file, so this one is given one.
+    await page.route('**/jsonapi/canvas_page/canvas_page/*', async (route) => {
+      const response = await route.fetch()
+      const json = await response.json()
+      for (const { inputs_resolved: inputs } of json.data.attributes.components) {
+        if (inputs && inputs.label === 'Blockquote') inputs.href = file
+      }
+      await route.fulfill({ response, json })
+    })
+    await page.goto('/')
+    await menu(page).getByRole('link', { name: 'Base', exact: true }).click()
+    await content(page).getByRole('link', { name: 'Blockquote' }).click()
+    await expect(page.getByText('The yearly report')).toBeVisible()
+  })
+
   test('a card on the front page leads to the card components', async ({ page }) => {
     await page.goto('/')
     await content(page)

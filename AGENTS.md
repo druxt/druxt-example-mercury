@@ -116,6 +116,8 @@ which is `components/druxt/canvas/sdc/mercury/CardIcon.vue`.
   `druxt/Card.vue`. The word "druxt" has to be a folder: Nuxt 2 drops the
   folders' names from a component's name when the file's own name begins with
   one of them.
+- A link goes through `components/mercury/Link.vue`, which asks Druxt's
+  `resolveLink` how an address is reached. Never test an address by hand.
 - UnoCSS writes a class only when it reads the name in a file. Where a class
   name arrives from Drupal as a value, list the names the wrapper can be sent,
   as `Heading.vue` and `Text.vue` do.
